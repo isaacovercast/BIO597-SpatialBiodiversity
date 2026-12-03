@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="BIO597 Week 13: graphs, effective resistance, shared and species-specific landscape connectivity, mesh spacing, support decay, smoothing, and Meadow spatial validation.">
+<title>Lecture 13: Multi-species Landscape Genetics</title>
+<link rel="stylesheet" href="reveal.js/dist/reset.css">
+<link rel="stylesheet" href="reveal.js/dist/reveal.css">
+<style>
+:root {--ink:#18212b;--muted:#52606d;--paper:#f7f8f6;--teal:#087e8b;--coral:#d95d39;--line:#cbd3d3;}
+body{background:var(--paper)}
+.reveal{font-family:Inter,"Avenir Next",Avenir,Arial,sans-serif;font-size:30px;color:var(--ink)}
+.reveal .slides{text-align:left}
+.reveal .slides section{box-sizing:border-box;padding:38px 58px;height:810px}
+.reveal h1,.reveal h2,.reveal h3{font-family:inherit;text-transform:none;font-weight:700;color:var(--ink);letter-spacing:0;line-height:1.13}
+.reveal h1{font-size:1.95em;margin:10px 0 26px}
+.reveal h2{font-size:1.38em;margin:0 0 20px}
+.reveal h3{font-size:1em;margin:0 0 16px}
+.reveal p{line-height:1.32;margin:0 0 16px}
+.reveal strong{color:var(--teal)}
+.reveal a{color:var(--teal);text-decoration:underline;text-underline-offset:4px}
+.kicker{font-size:18px;letter-spacing:.07em;text-transform:uppercase;color:var(--coral);font-weight:800;margin-bottom:14px}
+.subtitle{font-size:30px;color:var(--muted)}
+.figure{width:100%;height:440px;display:flex;align-items:center;justify-content:center}
+.figure svg,.figure img{display:block;width:100%;height:100%;object-fit:contain}
+.reveal .takeaway{font-size:27px;line-height:1.3;margin:14px 0 0}
+.reveal .caption{font-size:19px;color:var(--muted);line-height:1.3;margin-top:5px}
+.split{display:grid;grid-template-columns:1fr 1.25fr;gap:44px;align-items:center}
+.split .figure{height:520px}
+.reveal .equation{font-size:29px;padding:14px 0;color:var(--teal);font-weight:600}
+.control{display:flex;gap:20px;align-items:center;font-size:23px;line-height:1.2;margin:8px 0 12px}
+.control label{min-width:250px}
+.control input{width:330px;accent-color:var(--teal)}
+.control output{font-variant-numeric:tabular-nums;font-weight:700;color:var(--teal);min-width:110px}
+.reveal sub{font-size:.7em;vertical-align:sub;line-height:0}
+.reveal code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--teal);font-size:.8em}
+.legend{font-size:20px;color:var(--muted)}
+.reveal .slide-number{background:transparent;color:var(--muted);font-size:18px;right:24px;bottom:16px}
+.reveal .controls,.reveal .progress{color:var(--teal)}
+.reveal .progress{height:5px}
+svg text{font-family:Inter,"Avenir Next",Avenir,Arial,sans-serif;fill:var(--ink)}
+svg .minor{fill:var(--muted)}
+#title .question{font-size:33px;line-height:1.35}
+#paths .figure{height:345px}
+#support .figure,#smoothing .figure{height:370px}
+#snakes .figure{height:420px}
+#model .figure{height:355px}
+#model .equation{font-size:28px}
+@media print{.control input{display:none}.reveal .slides section{break-after:page}}
+</style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<section id="title">
+<div class="kicker">Week 13 · BIO597 Spatial Analysis of Biodiversity</div>
+<div class="split">
+<div><h1>Multi-species landscape genetics</h1>
+<p class="question">Do species that inhabit the same landscape respond in the same way to barriers/corridors of dispersal?</p>
+<p class="subtitle">Use genetic differences to infer shared and species-specific resistance with <a href="https://github.com/isaacovercast/meadow">Meadow</a>.</p></div>
+<div><div class="figure" id="hero-figure"></div><p class="caption">Colors show effective migration per species: teal is high migration (corridors), orange is low migration (barriers).</p></div>
+</div>
+<p class="takeaway">Shared barriers suggest common constraints. Differences can reveal distinct dispersal histories or ecological responses.</p>
+</section>
+
+<section id="paths">
+<h2>A landscape graph contains many possible routes</h2>
+<p>Nodes represent locations. Edges connect neighbors and have positive resistance <strong>r</strong>. Conductance is <strong>1/r</strong>.</p>
+<div class="figure" id="circuit-figure"></div>
+<div class="control"><label for="barrier">Upper-edge resistance</label><input id="barrier" type="range" min="1" max="9" value="1" step="1"><output id="barrier-value" for="barrier"></output></div>
+<p class="takeaway">Effective resistance combines <strong>all paths</strong> between two sites. An alternative route can preserve connectivity when one route becomes costly.</p>
+<p class="caption">Illustrative circuit with two parallel paths. Move the slider; the lower path stays open.</p>
+</section>
+
+<section id="genetics">
+<h2>Genetic differences inform on effective connectivity</h2>
+<div class="figure" id="genetics-figure"></div>
+<p class="takeaway">Pairs separated by a barrier may be more genetically different than other pairs at similar geographic distances.</p>
+<p class="takeaway"><strong>Effective migration surfaces</strong> summarize genetic connectivity across all possible dispersal paths.</p>
+</section>
+
+<section id="workflow">
+<h2>Meadow links individual genotypes to graph paths</h2>
+<div class="figure" id="workflow-figure"></div>
+<p class="takeaway">Average genotypes within occupied mesh nodes, calculate genetic distances, then learn edge resistances that explain those distances.</p>
+</section>
+
+<section id="model">
+<h2>A shared component plus a species-specific deviation</h2>
+<p>The model learns common structure while allowing each dataset to depart from it.</p>
+<div class="figure" id="model-figure"></div>
+<p class="takeaway">The shared surface comes from a joint model. Interpret common patterns where several species have geographic support.</p>
+</section>
+
+<section id="mesh">
+<h2>Mesh spacing sets the spatial detail the model can express</h2>
+<div class="figure" id="mesh-figure"></div>
+<p class="takeaway">A coarse mesh can merge localities. A fine mesh adds routes and computational cost, with more edges to constrain from the same samples.</p>
+</section>
+
+<section id="support">
+<h2>Support decay limits conductance far from sampled nodes</h2>
+<div class="control"><label for="decay">Decay distance</label><input id="decay" type="range" min="75" max="600" value="300" step="25"><output id="decay-value" for="decay"></output></div>
+<div class="figure" id="support-figure"></div>
+<p class="takeaway">A shorter decay distance reduces conductance more rapidly in unsampled regions. Rebuild the graph to change this assumption.</p>
+</section>
+
+<section id="smoothing">
+<h2>Edge smoothing discourages abrupt changes between neighbors</h2>
+<div class="control"><label for="smooth">Smoothing illustration</label><input id="smooth" type="range" min="0" max="1" value="0.1" step="0.05"><output id="smooth-value" for="smooth"></output></div>
+<div class="figure" id="smoothing-figure"></div>
+<p class="takeaway">Too little smoothing can retain noise. Strong smoothing can erase real contrasts. Choose it using held-out genetic predictions.</p>
+</section>
+
+<section id="validation">
+<h2>Cross-validation to select edge-smoothing</h2>
+<div class="figure" id="validation-figure"></div>
+<p class="takeaway">Choose smoothing by spatial CV error. Compare with a constant prediction based on each species’ training-pair mean.</p>
+</section>
+
+<section id="snakes">
+<h2>Lab 13: Eastern snake sampling and spatial coverage</h2>
+<div class="figure"><img src="assets/Lecture13-snake-sampling.svg" alt="Actual eastern snake sampling coordinates, with individual counts, unique localities, and marker counts for nine datasets. Sample sizes and geographic coverage differ among species."></div>
+<p class="takeaway">Map shared and species resistance, choose smoothing with spatial CV, and test one mesh or support-decay assumption.</p>
+</section>
+
+</div></div>
+<script src="reveal.js/dist/reveal.js"></script>
+<script src="reveal.js/dist/plugin/notes.js"></script>
+<script>
+'use strict';
+const INK='#18212b', MUTED='#52606d', TEAL='#087e8b', CORAL='#d95d39', LIGHT='#cbd3d3';
+const svgStart=(w,h,label)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">`;
+const txt=(x,y,t,size=23,fill=INK,anchor='start')=>`<text x="${x}" y="${y}" font-size="${size}" fill="${fill}" text-anchor="${anchor}" style="fill:${fill}">${t}</text>`;
+const line=(x1,y1,x2,y2,color=LIGHT,width=3,extra='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${width}" ${extra}/>`;
+const dot=(x,y,r=6,c=INK,extra='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" ${extra}/>`;
+function col(v){const a=v<0?[8,126,139]:[217,93,57], b=[222,227,225],t=Math.min(1,Math.abs(v));return `rgb(${b.map((x,i)=>Math.round(x+(a[i]-x)*t)).join(',')})`;}
+function net(x,y,w,h,nx=8,ny=6,value=()=>0,options={}){
+ const pts=[],edges=[]; const dx=w/(nx-.5),dy=h/(ny-1);
+ for(let j=0;j<ny;j++)for(let i=0;i<nx;i++)pts.push([x+(i+(j%2)*.5)*dx,y+j*dy]);
+ for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){
+  const k=j*nx+i;
+  if(i<nx-1)edges.push([k,k+1]);
+  if(j<ny-1){edges.push([k,k+nx]);const ii=i+(j%2?1:-1);if(ii>=0&&ii<nx)edges.push([k,(j+1)*nx+ii]);}
+ }
+ let out='';edges.forEach(([a,b],idx)=>{const p=pts[a],q=pts[b],u=((p[0]+q[0])/2-x)/w,v=((p[1]+q[1])/2-y)/h;
+ const opacity=options.alpha?options.alpha(u,v):1;
+ out+=line(...p,...q,col(value(u,v,idx)),options.width||5,`opacity="${opacity}"`);});
+ pts.forEach(p=>out+=dot(...p,options.radius||3.5,options.nodeColor||INK));
+ return {html:out,pts,edges};
+}
+const barrierField=(u,v)=>Math.exp(-(((u-.52)/.13)**2))*1.6-.7;
+function hero(){let s=svgStart(640,500,'Three hypothetical species share some high-resistance edges but differ in other areas');
+ ['Species A','Species B','Species C'].forEach((name,i)=>{
+ const y=35+i*155;s+=txt(2,y+53,name,23);s+=net(145,y,460,115,9,4,(u,v)=>Math.max(-1,Math.min(1,barrierField(u,v)+(i===1?-.7*Math.sin(v*3):i===2?.6*Math.cos(u*8):0))),{width:5}).html;
+ });return s+'</svg>';}
+document.getElementById('hero-figure').innerHTML=hero();
+function circuit(){const r=+document.getElementById('barrier').value,R=1/(1/(r+1)+1/2);let s=svgStart(1240,330,'Two parallel graph routes between sampled sites A and B');
+ const A=[110,160],B=[750,160],U=[430,55],D=[430,265];
+ s+=line(...A,...U,col((r-5)/4),11)+line(...U,...B,TEAL,11)+line(...A,...D,TEAL,11)+line(...D,...B,TEAL,11);
+ [A,B,U,D].forEach(p=>s+=dot(...p,13,INK));
+ s+=txt(65,171,'A',31)+txt(778,171,'B',31);
+ s+=txt(237,69,`r = ${r}`,27)+txt(586,69,'r = 1',27)+txt(237,287,'r = 1',27)+txt(586,287,'r = 1',27);
+ s+=txt(890,106,'Effective resistance',27)+txt(890,154,`R = ${R.toFixed(3)}`,40,TEAL);
+ s+=txt(890,209,`Upper path: ${r+1}`,24,MUTED)+txt(890,245,'Lower path: 2',24,MUTED);
+ s+=txt(410,174,'Both routes connect A and B',20,MUTED,'middle');
+ document.getElementById('circuit-figure').innerHTML=s+'</svg>';
+ document.getElementById('barrier-value').textContent=`r = ${r}`;
+}
+document.getElementById('barrier').addEventListener('input',circuit);circuit();
+function genetics(){let s=svgStart(1240,430,'Hypothetical pairs crossing a barrier have greater genetic differences than same-side pairs at comparable distances');
+ s+=net(35,70,430,265,7,5,barrierField,{width:6}).html;
+ s+=line(245,30,245,360,CORAL,3,'stroke-dasharray="9 8"');
+ s+=dot(88,200,11,TEAL)+dot(168,200,11,TEAL)+dot(385,200,11,CORAL);
+ s+=txt(40,390,'Pairs within and across a candidate barrier',22);
+ s+=line(610,340,1175,340,INK,2)+line(610,340,610,30,INK,2);
+ for(let i=0;i<16;i++){
+  const x=635+i*33,base=310-i*9.5;
+  s+=dot(x,base+Math.sin(i*4)*12,6,TEAL);
+  s+=dot(x,base-82+Math.cos(i*2.5)*13,6,CORAL);
+ }
+ s+=line(640,307,1135,165,TEAL,3,'stroke-dasharray="8 6"');
+ s+=txt(880,395,'Geographic distance',23,INK,'middle');
+ s+=`<text transform="translate(563 208) rotate(-90)" text-anchor="middle" font-size="23">Genetic difference</text>`;
+ s+=dot(647,49,6,TEAL)+txt(663,56,'Same side',21)+dot(870,49,6,CORAL)+txt(886,56,'Across barrier',21);
+ s+=txt(640,370,'near',18,MUTED)+txt(1135,370,'far',18,MUTED);
+ return s+'</svg>';}
+document.getElementById('genetics-figure').innerHTML=genetics();
+function workflow(){let s=svgStart(1240,420,'Individual genotypes aggregate at occupied nodes and yield genetic-distance targets, which constrain a resistance model');
+ s+=txt(10,30,'Individuals × markers',26,TEAL);
+ const vals=[[0,1,2,0],[0,1,2,2],[2,0,0,1],[2,1,0,1]];
+ vals.forEach((row,j)=>{s+=txt(15,105+j*53,`ID${j+1}`,22);row.forEach((v,i)=>{s+=`<rect x="${77+i*47}" y="${72+j*53}" width="41" height="42" rx="4" fill="${['#e0e7e5','#9cc9cb',TEAL][v]}"/>`+txt(97+i*47,101+j*53,v,24,v===2?'#fff':INK,'middle');});});
+ s+=txt(15,335,'Match row order to coordinates',21,MUTED);
+ s+=line(294,184,373,184,TEAL,4)+txt(331,163,'assign',18,MUTED,'middle');
+ s+=txt(400,30,'Occupied-node means',26,TEAL);
+ s+=line(465,170,625,240,INK,5)+dot(465,170,23,TEAL)+dot(625,240,23,CORAL);
+ s+=txt(410,112,'Node i: IDs 1, 2',21)+txt(532,295,'Node j: IDs 3, 4',21);
+ s+=txt(405,350,'Compare mean genotype vectors',21,MUTED);
+ s+=line(700,184,782,184,TEAL,4)+txt(741,162,'RMS',18,MUTED,'middle');
+ s+=txt(812,30,'Fit genetic distances',26,TEAL);
+ s+=net(835,85,340,195,6,4,barrierField,{width:5}).html;
+ s+=txt(820,335,'Learn edge resistance',23)+txt(820,370,'Use all graph paths',23);
+ return s+'</svg>';}
+document.getElementById('workflow-figure').innerHTML=workflow();
+function modelFigure(){let s=svgStart(1240,335,'Shared logits plus a species deviation produce positive combined edge resistances after softplus');
+ const dev=(u,v)=>.7*Math.sin(v*5)*Math.cos(u*6);
+ s+=txt(175,30,'Shared logit',26,TEAL,'middle')+txt(605,30,'Species deviation',26,TEAL,'middle')+txt(1050,30,'Combined resistance',26,TEAL,'middle');
+ s+=net(15,62,325,210,7,5,barrierField,{width:6}).html;
+ s+=net(445,62,325,210,7,5,dev,{width:6}).html;
+ // Color the positive resistance relative to its median, rather than the logit.
+ const f=(u,v)=>Math.log1p(Math.exp(barrierField(u,v)+dev(u,v)))+.0001;
+ const rr=[];for(let i=0;i<100;i++)rr.push(f((i%10)/9,Math.floor(i/10)/9));rr.sort((a,b)=>a-b);const med=rr[50];
+ s+=net(890,62,325,210,7,5,(u,v)=>Math.log2(f(u,v)/med),{width:6}).html;
+ s+=txt(391,177,'+',40,INK,'middle')+txt(832,166,'softplus',23,INK,'middle');
+ s+=txt(175,318,'teal: negative / orange: positive',19,MUTED,'middle')+txt(605,318,'teal: negative / orange: positive',19,MUTED,'middle')+txt(1050,318,'teal: below / orange: above median',19,MUTED,'middle');
+ return s+'</svg>';}
+document.getElementById('model-figure').innerHTML=modelFigure();
+function meshFigure(){let s=svgStart(1240,430,'Two meshes of different resolution use identical sample coordinates, with nearest-node assignments');
+ const samples=[[.14,.22],[.17,.26],[.43,.7],[.57,.37],[.78,.74],[.82,.25],[.85,.29]];
+ [5,11].forEach((n,i)=>{const x=25+i*645,y=65,w=550,h=270;const g=net(x,y,w,h,n,i?7:4,()=>-.25,{width:2,radius:4});s+=g.html;
+ samples.forEach(([u,v])=>{const p=[x+u*w,y+v*h];let best=g.pts.reduce((a,b)=>(b[0]-p[0])**2+(b[1]-p[1])**2<(a[0]-p[0])**2+(a[1]-p[1])**2?b:a);
+ s+=line(...p,...best,CORAL,2,'stroke-dasharray="5 4"')+dot(...p,8,CORAL,'stroke="#fff" stroke-width="2"');});
+ s+=txt(x+w/2,30,i?'Finer spacing':'Coarser spacing',27,TEAL,'middle');
+ s+=txt(x+w/2,392,i?'More routes and smaller aggregation areas':'Nearby samples can share a node',22,MUTED,'middle');});
+ return s+'</svg>';}
+document.getElementById('mesh-figure').innerHTML=meshFigure();
+function supportFigure(){const tau=+document.getElementById('decay').value;let s=svgStart(1240,355,'Node support decays exponentially with graph distance from occupied nodes, affecting conductance');
+ s+=txt(180,25,'Sampling-based support',25,TEAL,'middle');
+ const support=d=>.01+.99*Math.exp(-d/tau);
+ s+=net(15,62,480,235,9,5,()=>-.8,{width:6,alpha:(u,v)=>support(Math.hypot(u-.13,v-.5)*900)}).html;
+ s+=dot(75,180,13,CORAL,'stroke="#fff" stroke-width="3"')+txt(80,334,'Sampled node',20,MUTED);
+ s+=line(660,292,1200,292,INK,2)+line(660,292,660,50,INK,2);
+ let path='';for(let d=0;d<=900;d+=5){path+=`${d?'L':'M'}${660+d*.6},${292-support(d)*220} `;}
+ s+=`<path d="${path}" fill="none" stroke="${TEAL}" stroke-width="5"/>`;
+ [0,300,600,900].forEach(d=>{s+=txt(660+d*.6,319,d,18,MUTED,'middle');});
+ s+=txt(638,80,'1',20,MUTED,'end')+txt(638,297,'0',20,MUTED,'end');
+ s+=txt(930,352,'Graph distance to nearest sampled node (km)',21,INK,'middle');
+ s+=txt(680,30,'Node support weight',25,TEAL)+txt(965,110,`Decay = ${tau} km`,24,TEAL);
+ s+=txt(970,163,'cₑ = supportₑ / rₑ',26,TEAL);
+ document.getElementById('support-figure').innerHTML=s+'</svg>';
+ document.getElementById('decay-value').textContent=`${tau} km`;
+}
+document.getElementById('decay').addEventListener('input',supportFigure);supportFigure();
+function smoothingFigure(){const a=+document.getElementById('smooth').value;let s=svgStart(1240,355,'Illustration of noisy edge contrasts and a progressively smoother field on the same graph');
+ const noisy=(u,v,k)=>Math.max(-1,Math.min(1,barrierField(u,v)+.8*Math.sin(k*17.1)));
+ s+=txt(285,26,'No smoothing illustration',25,TEAL,'middle')+txt(955,26,'Increasing neighbor similarity',25,TEAL,'middle');
+ s+=net(15,65,540,235,10,6,noisy,{width:6}).html;
+ s+=net(680,65,540,235,10,6,(u,v,k)=>noisy(u,v,k)*(1-a)**2+barrierField(u,v)*a*(1-a),{width:6}).html;
+ s+=txt(285,345,'Fine-scale contrasts can include noise',21,MUTED,'middle')+txt(955,345,'Strong smoothing can flatten a barrier',21,MUTED,'middle');
+ document.getElementById('smoothing-figure').innerHTML=s+'</svg>';
+ document.getElementById('smooth-value').textContent=a.toFixed(2);
+}
+document.getElementById('smooth').addEventListener('input',smoothingFigure);smoothingFigure();
+function validationFigure(){let s=svgStart(1240,435,'Hold out a contiguous graph region, train on outside pairs and validate within held-out pairs; choose smoothing by held-out prediction error');
+ const g=net(20,70,465,255,9,6,()=>-.2,{width:2});s+=g.html;
+ g.pts.forEach(p=>s+=dot(...p,8,p[0]>260?CORAL:TEAL));
+ s+=txt(20,30,'Hold out a geographic region',26,TEAL);
+ s+=line(80,120,165,230,TEAL,5)+line(325,120,425,230,CORAL,5)+line(165,230,325,120,MUTED,3,'stroke-dasharray="6 6"');
+ s+=txt(20,375,'Teal pair: training',21,TEAL)+txt(255,375,'Orange pair: validation',21,CORAL);
+ s+=txt(20,411,'Mixed pair: excluded',21,MUTED);
+ s+=line(655,330,1210,330,INK,2)+line(655,330,655,60,INK,2);
+ s+=txt(655,30,'Hypothetical CV scores',26,TEAL);
+ s+=line(655,130,1210,130,MUTED,3,'stroke-dasharray="7 6"')+txt(1200,110,'Constant baseline',20,MUTED,'end');
+ const points=[[690,170],[900,250],[1180,135]];
+ s+=`<polyline points="${points.map(p=>p.join(',')).join(' ')}" fill="none" stroke="${TEAL}" stroke-width="4"/>`;
+ points.forEach(([x,y],i)=>{s+=line(x,y-25,x,y+25,TEAL,2)+dot(x,y,7,TEAL)+txt(x,362,['0','0.1','0.5'][i],20,MUTED,'middle');});
+ s+=txt(900,290,'Lowest error',21,TEAL,'middle')+txt(930,410,'Edge smoothing',23,INK,'middle');
+ s+=`<text transform="translate(604 205) rotate(-90)" text-anchor="middle" font-size="23">Held-out MSE (lower is better)</text>`;
+ return s+'</svg>';}
+document.getElementById('validation-figure').innerHTML=validationFigure();
+Reveal.initialize({hash:true,controls:true,progress:true,center:false,slideNumber:'c/t',
+ width:1440,height:810,margin:.03,transition:'none',plugins:[RevealNotes],
+ keyboardCondition: e => !['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName)});
+</script>
+</body>
+</html>
