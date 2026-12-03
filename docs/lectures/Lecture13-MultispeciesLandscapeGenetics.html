@@ -41,6 +41,9 @@ body{background:var(--paper)}
 .reveal .progress{height:5px}
 svg text{font-family:Inter,"Avenir Next",Avenir,Arial,sans-serif;fill:var(--ink)}
 svg .minor{fill:var(--muted)}
+#motivation .figure{height:470px}
+#motivation .bio-context{font-size:26px;color:var(--muted);margin-bottom:10px}
+#motivation .question{font-size:34px;font-weight:700;line-height:1.22;margin:12px 0 0;color:var(--teal)}
 #title .question{font-size:33px;line-height:1.35}
 #paths .figure{height:345px}
 #support .figure,#smoothing .figure{height:370px}
@@ -53,10 +56,19 @@ svg .minor{fill:var(--muted)}
 <body>
 <div class="reveal"><div class="slides">
 
-<section id="title">
+<section id="motivation">
 <div class="kicker">Week 13 · BIO597 Spatial Analysis of Biodiversity</div>
+<h1>Multi-species landscape genetics</h1>
+<p class="bio-context">Here we have 9 co-distributed species of snakes from NE N America. Natural landscape features (rivers, mountains, and habitat-types) may constrain these snakes differently.</p>
+<div class="figure"><img src="assets/Lecture13-snake-motivation-map.svg" alt="Map of eastern North America and neighboring regions with the original sample coordinates for nine snake species, color-coded with a species legend. The species overlap geographically but differ in sampling coverage."></div>
+<p class="question">Are barriers and corridors to migration similar at the species and community levels?</p>
+<aside class="notes">These are the 377 sampled individuals in the nine prepared Eastern-Snakes datasets. Identical coordinates overlap without jitter. Colors match the sampling-coverage summary later in the lecture. The regional map includes western samples from broadly distributed datasets. Ask students to propose a landscape feature that might affect several species and one reason responses could differ among species, such as habitat use or dispersal behavior. The joint model estimates a shared component for these sampled species; it does not represent every snake species in the region. Species names expand the supplied dataset labels. Country and coastline outlines: Natural Earth, https://www.naturalearthdata.com/. The data and the basemap can be rendered again with assets/Lecture13-build-motivation-map.py.</aside>
+</section>
+
+<section id="title">
+<h2>Meadow: Multi-species estimation of dispersal on networks</h2>
 <div class="split">
-<div><h1>Multi-species landscape genetics</h1>
+<div>
 <p class="question">Do species that inhabit the same landscape respond in the same way to barriers/corridors of dispersal?</p>
 <p class="subtitle">Use genetic differences to infer shared and species-specific resistance with <a href="https://github.com/isaacovercast/meadow">Meadow</a>.</p></div>
 <div><div class="figure" id="hero-figure"></div><p class="caption">Colors show effective migration per species: teal is high migration (corridors), orange is low migration (barriers).</p></div>
