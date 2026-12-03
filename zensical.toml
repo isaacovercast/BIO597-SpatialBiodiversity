@@ -24,7 +24,7 @@ nav = [
     {"Week 10 (11/06) - Quantifying community composition" = "schedule/week-10.md"},
     {"Week 11 (11/13) - Community composition across space" = "schedule/week-11.md"},
     {"Week 12 (11/20) - Traits and functional diversity" = "schedule/week-12.md"},
-    {"Week 13 (12/04) - Generalized Dissimilarity Modeling (GDM)" = "schedule/week-13.md"},
+    {"Week 13 (12/04) - Multi-species landscape genetics (Meadow)" = "schedule/week-13.md"},
     {"Week 14 (12/11) - Final Project Presentations" = "schedule/week-14.md"},
   ]},
   {"Lectures" = [
@@ -37,6 +37,7 @@ nav = [
     {"Week 10 (11/06) - Community composition" = "lectures/Lecture10-CommunityComposition.html"},
     {"Week 11 (11/13) - Spatial community composition" = "lectures/Lecture11-SpatialCommunityComposition.html"},
     {"Week 12 (11/20) - Spatial trait variation" = "lectures/Lecture12-SpatialTraitVariation.html"},
+    {"Week 13 (12/04) - Multi-species landscape genetics" = "lectures/Lecture13-MultispeciesLandscapeGenetics.html"},
   ]},
   {"Labs" = [
     {"Week 1 (09/04) - Intro & Geopandas" = [
@@ -54,6 +55,7 @@ nav = [
     {"Week 10 (11/06) - Community composition and SLOSS" = "labs/Lab10-CommunityComposition.ipynb"},
     {"Week 11 (11/13) - Spatial community composition" = "labs/Lab11-SpatialCommunityComposition.ipynb"},
     {"Week 12 (11/20) - Species trait variation" = "labs/Lab12-SpatialTraitVariation.ipynb"},
+    {"Week 13 (12/04) - Multi-species landscape genetics for Eastern NA Snakes" = "labs/Lab13-Meadow.ipynb"},
   ]},
   {"Assignments" = [
     {"Overview" = "assignments/index.md"},
@@ -69,6 +71,7 @@ nav = [
     {"Week 10 (11/06) - Community composition and SLOSS" = "assignments/Assignment-10-SpatialCommunityComposition.ipynb"},
     {"Week 11 (11/13)  - Spatial Community Compostion (CA)" = "assignments/Assignment-11-SpatialCommunityComposition.ipynb"},
     {"Week 12 (11/20) - Species trait variation (CA)" = "assignments/Assignment-12-SpatialTraitVariation.ipynb"},
+    {"Week 13 (12/04) - Multi-species landscape genetics" = "assignments/Assignment-13-Meadow.ipynb"},
   ]},
   {"Final Projects" = "project/projects.md"},
   {"Software and Data" = "software-data.md"},

@@ -1,39 +1,45 @@
-# Week 13: Landscape Connectivity and Conservation Prioritization
+# Week 13: Multi-species landscape genetic connectivity
 
 ## Icebreaker
 
 What kind of music do you like?
 
+## Paper Discussion
+This week Leonardo will be leading the discussion of Di Girolamo et al 2025 [Key 
+Abiotic and Biotic Variables Influencing Lake Plankton Communities Across Canada](
+https://doi.org/10.1111/fwb.70054)
+
 ## Core Questions
 
-- How can landscapes be represented as resistance surfaces and networks?
-- How do least-cost paths, centrality, and fragmentation relate to dispersal?
-- How can connectivity results inform conservation prioritization?
+- How can landscapes be represented as resistance surfaces on networks?
+- How do landscape-level patterns of genetic difference inform on dispersal
+barriers and corridors?
+- How can we infer a community-scale resistance surface?
 
 ## Concepts
 
-- Landscape connectivity.
-- Resistance surfaces.
-- Least-cost paths.
-- Graphs, nodes, and edges.
-- Connectivity, centrality, fragmentation, and dispersal pathways.
-- Protected areas, complementarity, irreplaceability, and prioritization.
-- Scenario analysis under land-use or climate change.
+- Landscape connectivity represented as graphs, nodes, and edges
+- Effective migration surfaces
+- Mesh spacing, support decay, and edge smoothing
 
 ## Python Tools
 
-- rasterio or rioxarray.
-- NumPy.
-- networkx.
-- optionally scipy.sparse.
+- [Meadow](https://github.com/isaacovercast/meadow)
 
 ## Applied Lab
 
-Students turn a raster resistance surface into a graph, calculate shortest paths or connectivity metrics, and compare alternative conservation or prioritization scenarios.
+Use the prepared genotype data and coords files for Eastern North American Snake species
+to estimate shared and idiosyncratic effective migration surfaces at the individual
+species and commmunity levels.
 
-## Deliverable
+- [Lecture13: Multi-species landscape genetics](../lectures/Lecture13-MultispeciesLandscapeGenetics.html)
+- [Lab13: Multi-species landscape genetics for Eastern NA Snakes](../labs/Lab13-Meadow.ipynb)
 
-Submit a final project checkpoint with core outputs, a connectivity or prioritization map, and a plan for completing the final analysis.
+## Assignments
+
+Repeat the Lab13 workflow with prepared African Frog community genetic data.
+
+- [Assignment13: Multi-species landscape genetics](../assignments/Assignment-13-Meadow.ipynb)
 
 **Paper discussion leader next week:** **Marisa!** Please select a paper for the
 group to discuss before Sunday 12/06 6pm and send it around to the class email

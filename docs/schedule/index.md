@@ -20,7 +20,7 @@ hide:
 | [Week 10 (11/06)](week-10.md) | Quantifying community composition | numpy, pandas, scipy, scikit-learn | Comparing biodiversity patterns for one large vs several small reserves |
 | [Week 11 (11/13)](week-11.md) | Community composition across space | pandas, scipy, scikit-learn, GeoPandas | Distance decay of similarity and GDM |
 | [Week 12 (11/20)](week-12.md) | Traits and functional diversity | scikit-learn, scipy, matplotlib | Calculate functional dispersion and correlate with environment |
-| [Week 13 (12/04)](week-13.md) | Generalized Dissimilarity Modeling (GDM) | gdm | Evaluating community composition turnover and environment |
+| [Week 13 (12/04)](week-13.md) | Multi-species landscape genetics | Meadow | Evaluating shared barriers and corridors to dispersal |
 | [Week 14 (12/11)](week-14.md) | Wrap-up and Final Project presentations | NA | Wrapping up |
 
 
