@@ -4,6 +4,14 @@
 
 What kind of music do you like?
 
+## Important reminder about Jupyter Hub
+The Jupyter hub instances we have been using for class are not permanent! They will
+most likely be decommisioned after the end of the semester. Everything you have been
+doing for class will be synched to your github so it will be saved and still available,
+but if there is any work you have done outside the class repo please be sure to either
+add it to your repository and check it in to github or download it so you can retain
+a copy.
+
 ## Paper Discussion
 This week Leonardo will be leading the discussion of Di Girolamo et al 2025 [Key 
 Abiotic and Biotic Variables Influencing Lake Plankton Communities Across Canada](
